@@ -20,27 +20,21 @@ jobs:
         with:
           node-version: "22.x" # Use the appropriate Node.js version for your project
 
-      # ⚠️ 캐시 임시 비활성화 (캐시 손상 방지)
-      # - name: Cache Node.js modules
-      #   uses: actions/cache@v3
-      #   with:
-      #     path: node_modules
-      #     key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}
-      #     restore-keys: node_modules  
-
-      # Install dependencies (clean install로 안정성 확보)
+      # Cache Node.js modules
+      - name: Cache Node.js modules
+        uses: actions/cache@v3
+        with:
+          path: node_modules
+          key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}
+          restore-keys: node_modules # Take any latest cache if failed to find it for current package-lock.json  
+          
+      # Install dependencies
       - name: Install dependencies
-        run: npm ci
+        run: npm install
 
-      # 권한 문제 디버깅용 (react-scripts 위치와 버전 확인)
-      - name: Debug react-scripts
-        run: |
-          ls -l node_modules/.bin/
-          npx react-scripts --version
-
-      # Build React app (npm run build 대신 npx 사용)
+      # Build React app
       - name: Build the app
-        run: npx react-scripts build
+        run: npm run build
 
       # Run tests
       - name: Run test
