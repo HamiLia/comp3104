@@ -34,7 +34,6 @@ jobs:
 
       # Build React app
       - name: Build the app
-        chmod +x ./node_modules/.bin/react-scripts
         run: npm run build
 
       # Run tests
