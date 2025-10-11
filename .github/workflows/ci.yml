@@ -37,6 +37,9 @@ jobs:
         run: npm run build
 
       # Run tests
+
+      -  name: fix permission
+         run: chmod +x ./node_modules/.bin/*
       - name: Run test
         run: npm run test
 
