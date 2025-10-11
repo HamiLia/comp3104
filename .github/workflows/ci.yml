@@ -18,7 +18,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v3
         with:
-          node-version: "22.x" # Use the appropriate Node.js version for your project
+          node-version: "20.x" # Use the appropriate Node.js version for your project
 
       # Cache Node.js modules
       - name: Cache Node.js modules
@@ -34,7 +34,8 @@ jobs:
 
       # Build React app
       - name: Build the app
-        run: npm run build
+        run: npx react-scripts build --verbose
+
 
       # Run tests
       - name: Run test
